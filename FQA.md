@@ -10,7 +10,7 @@
 
 ## Q3: 謎のエラーが出ました。どうすればいいですか？
 
-**A:** まずは```/scriptevent ws:scoreDelete all```を試して下さい それでも解決しない場合は、Issues で報告してください。
+**A:** まずは`/scriptevent ws:scoreDelete all`を試して下さい それでも解決しない場合は、Issues で報告してください。
 
 ## Q4: ライセンスは何ですか？
 
