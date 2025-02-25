@@ -10,9 +10,18 @@
 *   カスタムコマンド (scriptEvent) の実行
 *   スコアボードの追加
 
-## イベント (Event)
+## イベント/モジュール (Event/Module)
 *現在準備中です*
 - [攻撃イベント|AttackEvent](https://github.com/gamelist1990/WebSocketAddon/wiki/attackEvent)
+- [破壊/設置イベント/BreakEvent](https://github.com/gamelist1990/WebSocketAddon/wiki/BreakEvent)
+- [チャットイベント/ChatEvent](https://github.com/gamelist1990/WebSocketAddon/wiki/ChatEvent)
+- [フォーム作成/FormCreator](https://github.com/gamelist1990/WebSocketAddon/wiki/FormCreator)
+- [アイテム使用イベント/ItemEvent](https://github.com/gamelist1990/WebSocketAddon/wiki/ItemEvent)
+- [参加イベント/joinEvent](https://github.com/gamelist1990/WebSocketAddon/wiki/JoinEvent)
+- [アイテム編集/LoreEditor](https://github.com/gamelist1990/WebSocketAddon/wiki/LoreEditor)
+- [モジュール切り替え/Module](https://github.com/gamelist1990/WebSocketAddon/wiki/Module)
+- [スコアボード/ScoreBoard](https://github.com/gamelist1990/WebSocketAddon/wiki/scoreboard)
+- [コマンド/ScoreModule](https://github.com/gamelist1990/WebSocketAddon/wiki/ScoreModule)
 
 ## 使い方
 
@@ -20,8 +29,8 @@
 
 **現在、FAQ およびコマンド/イベント一覧は作成中です。**
 
-*   [コマンド一覧](コマンド一覧): すべてのコマンド、オプション、使用例を網羅しています。
-*   [よくある質問 (FAQ)](FAQ): ユーザーからの質問と回答をまとめています (もしあれば)。
+*   [コマンド一覧](https://github.com/gamelist1990/WebSocketAddon/wiki/ScoreModule): すべてのコマンド、オプション、使用例を網羅しています。
+*   [よくある質問 (FAQ)](https://github.com/gamelist1990/WebSocketAddon/wiki/FQA): ユーザーからの質問と回答をまとめています。
 
 ## インストール
 
