@@ -53,11 +53,3 @@ export const globalPlayerSpeeds: {
     * `realtimeSpeed`:1tickごとの移動速度
 
 
-
-## 貢献
-
-バグ報告、機能リクエスト、プルリクエストは大歓迎です！Issueを作成するか、プルリクエストを送ってください。
-
-## 連絡先
-
-*   不具合、機能改善要望についてはGitHubのIssuesをご利用ください.
