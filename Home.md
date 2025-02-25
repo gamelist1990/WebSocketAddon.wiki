@@ -4,7 +4,7 @@
 
 ## 概要
 
-**WebSocketAddon** は、こう君が試験的に作成している Minecraft Bedrock Edition 用のアドオンで、WebSocket の機能を拡張します。このアドオンを使用することで、主に以下のことが可能になります。
+**WebSocketAddon** は、こう君が試験的に作成している Minecraft Bedrock Edition 用のアドオンです, このアドオンを使用することで、主に以下のことが可能になります。
 
 *   イベントの監視
 *   カスタムコマンド (scriptEvent) の実行
