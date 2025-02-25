@@ -316,11 +316,3 @@
 ```
 /scriptevent ws:score randomDrop {"start":{"x":0,"y":60,"z":0},"end":{"x":20,"y":65,"z":20},"items":[{"id":"minecraft:diamond","weight":1,"amount":1,"name":"§bLucky Diamond","lore":["§7Found you!"]},{"id":"minecraft:iron_ingot","weight":5, "amount": 3},{"id":"minecraft:dirt","weight":10}],"dropCount": 5}
 ```
-
-## 🤝 貢献
-
-バグ報告、機能リクエスト、プルリクエスト、大歓迎です！ Issue やプルリクエストでお知らせください。
-
-## ✉️ 連絡先
-
-不具合、機能改善要望は、GitHub の Issues へお願いします。
