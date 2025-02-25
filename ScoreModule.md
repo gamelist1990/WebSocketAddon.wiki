@@ -36,31 +36,31 @@
 
 **機能:** スコアボードのスコアをリセット (個別 or 全部)。
 
-**コマンド:** `/scriptevent ws:score resetScore <スコアボード名|-all>`
+**コマンド:** `/scriptevent ws:resetScore <スコアボード名|-all>`
 
 *   `<スコアボード名>`: リセット対象のスコアボード名。
 *   `-all`: すべてのスコアボードをリセット。
 
 **例:**
 
-*   `my_scoreboard`をリセット: `/scriptevent ws:score resetScore my_scoreboard`
-*   全スコアボードをリセット: `/scriptevent ws:score resetScore -all`
+*   `my_scoreboard`をリセット: `/scriptevent ws:resetScore my_scoreboard`
+*   全スコアボードをリセット: `/scriptevent ws:resetScore -all`
 
 ### `number` - ランダム数値設定
 
 **機能:** 指定数値からランダムに1つ選び、`ws_number`スコアボードへ設定。
 
-**コマンド:** `/scriptevent ws:score number <数値1>,<数値2>,...`
+**コマンド:** `/scriptevent ws:number <数値1>,<数値2>,...`
 
 *   `<数値1>,<数値2>,...`: カンマ区切りの数値リスト。
 
-**例:** 1, 5, 10, 20からランダム: `/scriptevent ws:score number 1,5,10,20`
+**例:** 1, 5, 10, 20からランダム: `/scriptevent ws:number 1,5,10,20`
 
 ### `score` - スコアボード値コピー (プレースホルダー対応)
 
 **機能:** 指定スコアボードの値を`ws_<コピー元>`スコアボードへコピー。
 
-**コマンド:** `/scriptevent ws:score score=<コピー元スコアボード名>`
+**コマンド:** `/scriptevent ws:score=<コピー元スコアボード名>`
 
 *   `<コピー元スコアボード名>`: コピー元のスコアボード。
 
@@ -80,30 +80,27 @@
 
 **例:**
 
-*   `player_kills` を `ws_player_kills` へコピー:  `/scriptevent ws:score score=player_kills`
-*   `high_score`の最高スコアを`ws_high_score`へ: `/scriptevent ws:score score=[score=high_score]`
-*   `points`スコアボードの、"Steve"というプレイヤーのスコアを`ws_points`にコピー:/scriptevent ws:score score=[score=points,Steve]
-*   現在時刻を `ws_current_time` へ: `/scriptevent ws:score score=[time]`
-* `test`タグを持つプレイヤー数を`ws_test_count`にコピー:/scriptevent ws:score score=[tag=test]
+*   `player_kills` を `ws_player_kills` へコピー:  `/scriptevent ws:score=player_kills`
+
 
 ### `team set` - チーム分け & スコアボード記録
 
 **機能:** 指定条件でプレイヤーをチーム分け、チーム番号をスコアボードへ。
 
-**コマンド:** `/scriptevent ws:score team set <チーム数>:<チーム内上限人数> <タグ名> <スコアボード名>`
+**コマンド:** `/scriptevent ws:team set <チーム数>:<チーム内上限人数> <タグ名> <スコアボード名>`
 
 *   `<チーム数>`:  作成するチーム数。
 *   `<チーム内上限人数>`:  1チームの最大人数。
 *   `<タグ名>`: チーム分け対象プレイヤーのタグ (このタグを持つ人のみ対象)。
 *   `<スコアボード名>`:  チーム番号を記録するスコアボード名。
 
-**例:** `game`タグ持ちを2チーム(最大2人)に分け、`team_number`へ記録: `/scriptevent ws:score team set 2:2 game team_number`
+**例:** `game`タグ持ちを2チーム(最大2人)に分け、`team_number`へ記録: `/scriptevent ws:team set 2:2 game team_number`
 
 ### `teamCount` - チーム人数に応じたコマンド実行
 
 **機能:** タグ別プレイヤー数で異なるコマンドを実行 (0人判定、最多判定)。
 
-**コマンド:** `/scriptevent ws:score teamCount <チームタグ1,チームタグ2,...> <JSON> [true]`
+**コマンド:** `/scriptevent ws:teamCount <チームタグ1,チームタグ2,...> <JSON> [true]`
 
 *   `<チームタグ1,チームタグ2,...>`:  カンマ区切りのタグリスト。
 *   `<JSON>`:  各タグに対応するコマンド (JSON配列)。
@@ -117,46 +114,46 @@
 
 *   `red_team` 0人で `say Red team eliminated!`、`blue_team` 0人で `say Blue team eliminated!`:
     ```
-    /scriptevent ws:score teamCount red_team,blue_team [{"red_team":"say Red team eliminated!"},{"blue_team":"say Blue team eliminated!"}]
+    /scriptevent ws:teamCount red_team,blue_team [{"red_team":"say Red team eliminated!"},{"blue_team":"say Blue team eliminated!"}]
     ```
 
 *   `team1`, `team2`で最多人数のチームでコマンド分岐、同数なら`same`のコマンド:
     ```
-    /scriptevent ws:score teamCount team1,team2 [{"team1":"say Team 1 wins!"},{"team2":"say Team 2 wins!"},{"same":"say It's a tie!"}] true
+    /scriptevent ws:teamCount team1,team2 [{"team1":"say Team 1 wins!"},{"team2":"say Team 2 wins!"},{"same":"say It's a tie!"}] true
     ```
 
 ### `scoreDelete form` - スコアボード削除フォーム表示
 
 **機能:** スコアボード削除用フォーム(UI)を表示。
 
-**コマンド:** `/scriptevent ws:score scoreDelete form`
+**コマンド:** `/scriptevent ws:scoreDelete form`
 
 ### `scoreDelete all` - スコアボード一括削除
 
 **機能:** `ws_`で始まるスコアボードを *一括削除* (`ws_module`は除く)。
 
-**コマンド:** `/scriptevent ws:score scoreDelete all`
+**コマンド:** `/scriptevent ws:scoreDelete all`
 
 ### `closeForm` - 全フォーム強制閉鎖
 **機能**: 現在開いているすべてのフォームを閉じます
-**コマンド**: `/scriptevent ws:score closeForm`
+**コマンド**: `/scriptevent ws:closeForm`
 
 ### `changeTag` - 全プレイヤーのタグ一括変更
 
 **機能:** 指定タグを持つ *全プレイヤー* のタグを変更。
 
-**コマンド:** `/scriptevent ws:score changeTag <元のタグ>,<新しいタグ>`
+**コマンド:** `/scriptevent ws:changeTag <元のタグ>,<新しいタグ>`
 
 *   `<元のタグ>`:  変更前のタグ。
 *   `<新しいタグ>`:  変更後のタグ。
 
-**例:** `old_tag`持ち全員を`new_tag`へ: `/scriptevent ws:score changeTag old_tag,new_tag`
+**例:** `old_tag`持ち全員を`new_tag`へ: `/scriptevent ws:changeTag old_tag,new_tag`
 
 ### `cloneBlock` - ブロッククローン
 
 **機能:** 指定座標のブロックを別の座標へ複製。
 
-**コマンド:** `/scriptevent ws:score cloneBlock <JSON>`
+**コマンド:** `/scriptevent ws:cloneBlock <JSON>`
 
 *   `<JSON>`:  以下の構造のJSON文字列。
 
@@ -176,13 +173,13 @@
 *   `form`: コピー元の座標配列。
 *   `to`: コピー先の座標配列。
 
-**例:** (0, 64, 0) を (10, 64, 10) へ:  `/scriptevent ws:score cloneBlock {"form":[{"x":0,"y":64,"z":0}],"to":[{"x":10,"y":64,"z":10}]} `
+**例:** (0, 64, 0) を (10, 64, 10) へ:  `/scriptevent ws:cloneBlock {"form":[{"x":0,"y":64,"z":0}],"to":[{"x":10,"y":64,"z":10}]} `
 
 ### `chestFill` - コンテナアイテム設定 (高機能)
 
 **機能:** コンテナ(チェスト等)にアイテムを設定。詳細設定、ランダム配置可。
 
-**コマンド:** `/scriptevent ws:score chestFill <JSON>`
+**コマンド:** `/scriptevent ws:chestFill <JSON>`
 
 *   `<JSON>`:  以下の構造のJSON文字列。
 
@@ -230,14 +227,14 @@
 
 **例:** (0, 64, 0)のチェストにダイヤ2個(名前:Special Diamond, 説明:Shiny!)をランダム配置:
 ```
-/scriptevent ws:score chestFill {"locations":[{"x":0,"y":64,"z":0}],"items":[{"id":"minecraft:diamond","amount":2,"name":"§bSpecial Diamond","lore":["§7Shiny!"]}],"randomSlot":true}
+/scriptevent ws:chestFill {"locations":[{"x":0,"y":64,"z":0}],"items":[{"id":"minecraft:diamond","amount":2,"name":"§bSpecial Diamond","lore":["§7Shiny!"]}],"randomSlot":true}
 ```
 
 ### `randomBlock` - ランダムブロック設置
 
 **機能**: 指定座標に、指定ブロックをランダム比率で設置。
 
-**コマンド**: `/scriptevent ws:score randomBlock <JSON>`
+**コマンド**: `/scriptevent ws:randomBlock <JSON>`
 
 *   `<JSON>`:  以下の構造のJSON。
 
@@ -259,14 +256,14 @@
 **例:** (0, 64, 0) と (1, 64, 0) に土(重み3)と石(重み1)をランダム設置:
 
 ```
-/scriptevent ws:score randomBlock {"locations":["0 64 0", "1 64 0"],"blocks":[{"id":"minecraft:dirt","weight":3},{"id":"minecraft:stone","weight":1}]}
+/scriptevent ws:randomBlock {"locations":["0 64 0", "1 64 0"],"blocks":[{"id":"minecraft:dirt","weight":3},{"id":"minecraft:stone","weight":1}]}
 ```
 
 ### `randomDrop` - アイテムランダムドロップ
 
 **機能:** 指定範囲にアイテムをランダム比率でドロップ。詳細設定可。
 
-**コマンド**: `/scriptevent ws:score randomDrop <JSON>`
+**コマンド**: `/scriptevent ws:randomDrop <JSON>`
 
 *   `<JSON>`: 以下の構造のJSON。
 
@@ -314,5 +311,5 @@
 **例:** (0, 60, 0)～(20, 65, 20)にダイヤ(重み1)、鉄(重み5, 3個)、土(重み10)を5回ドロップ:
 
 ```
-/scriptevent ws:score randomDrop {"start":{"x":0,"y":60,"z":0},"end":{"x":20,"y":65,"z":20},"items":[{"id":"minecraft:diamond","weight":1,"amount":1,"name":"§bLucky Diamond","lore":["§7Found you!"]},{"id":"minecraft:iron_ingot","weight":5, "amount": 3},{"id":"minecraft:dirt","weight":10}],"dropCount": 5}
+/scriptevent ws:randomDrop {"start":{"x":0,"y":60,"z":0},"end":{"x":20,"y":65,"z":20},"items":[{"id":"minecraft:diamond","weight":1,"amount":1,"name":"§bLucky Diamond","lore":["§7Found you!"]},{"id":"minecraft:iron_ingot","weight":5, "amount": 3},{"id":"minecraft:dirt","weight":10}],"dropCount": 5}
 ```
