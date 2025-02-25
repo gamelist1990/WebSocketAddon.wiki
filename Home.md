@@ -12,7 +12,7 @@
 
 ## イベント (Event)
 *現在準備中です*
-[攻撃イベント|AttackEvent](https://github.com/gamelist1990/WebSocketAddon/wiki/attackEvent)
+- [攻撃イベント|AttackEvent](https://github.com/gamelist1990/WebSocketAddon/wiki/attackEvent)
 
 ## 使い方
 
